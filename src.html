@@ -115,6 +115,31 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  .vw{font-size:34px;padding:10px 0}
  .partners{gap:28px}.partners img{height:40px}.partners img.tz{height:54px}
 }
+
+/* light sections */
+.light{position:relative;background:#F2EADB url(img/paper-sand.jpg) center/900px;color:var(--deep)}
+.light::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(20,26,14,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,14,.07) 1px,transparent 1px);background-size:72px 72px;-webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.light .lead,.light p{color:rgba(20,26,14,.72)}
+.light .tag{color:#7A5A1E;border-color:rgba(122,90,30,.5)}
+.light .meta{color:#7A5A1E}
+.light .btn{background:var(--deep);color:var(--cream)}.light .btn:hover{background:#2A3420}
+.stmt.light h2 .w{color:rgba(20,26,14,.12)}.stmt.light h2 .w.on{color:var(--deep)}
+.goal.light{border:0}.goal.light h2{color:#7A5A1E}.goal.light .split i{background:rgba(20,26,14,.25)}
+.vals.light .vw{color:rgba(20,26,14,.2);border-color:rgba(20,26,14,.14)}.vals.light .vw.on{color:var(--deep)}
+.vals.light .frame::before,.vals.light .frame::after{border-color:var(--deep)}
+.found.light{border:0}
+/* photo strip in goal */
+.gstrip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:1100px;margin:0 auto 70px}
+.gstrip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* card photos */
+.card .cimg{margin:-34px -34px 24px;aspect-ratio:16/10;overflow:hidden}
+.card .cimg img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.card h3{margin-top:22px!important}
+/* photo split */
+.psplit{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.psplit img{width:100%;height:78vh;object-fit:cover}
+.psplit .cap{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:30vh 32px 9vh;background:linear-gradient(180deg,transparent,rgba(14,18,9,.92))}
+@media (max-width:860px){.gstrip{gap:6px}.card .cimg{margin:-28px -28px 20px}.psplit{grid-template-columns:1fr}.psplit img{height:52vh}.psplit .cap{position:static;padding:36px 24px 60px;background:var(--deep)}}
 </style></head><body>
 <div class="grain"></div>
 <header class="bar" id="bar"><span>מכינת 217 · כפר עזה</span><span class="meta">31°29′N 34°32′E</span><a class="btn" href="{{J}}" target="_blank" rel="noopener">לתרומה</a></header>
@@ -130,7 +155,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <div class="scroll"></div>
 </section>
 
-<section class="stmt tex"><div class="wrap">
+<section class="stmt light"><div class="wrap">
  <div class="tag rv">07.10.2023</div>
  <h2 class="huge" id="words">בלי פקודה ובלי חובה.</h2>
  <p class="lead rv">בבוקר ה-7 באוקטובר לוחמי דובדבן היו בין הראשונים שנכנסו לכפר עזה ונלחמו. משם נולדה מכינת 217, בהובלת לוחמי היחידה, המשפחות השכולות ועמותת דובדבן.</p>
@@ -142,7 +167,8 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <div class="ans"><div class="wrap"><div class="rule"></div><h2 class="big">אז בחרנו לבנות.</h2><p class="lead" style="color:var(--wheat);font-family:B">מכינת 217, בלב כפר עזה.</p></div></div>
 </div></section>
 
-<section class="goal tex"><div class="wrap">
+<section class="goal light"><div class="wrap">
+ <div class="gstrip rv"><img src="img/u-6EPw_043.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img src="img/f-teens-three.jpg" alt="חניכי המכינה" loading="lazy" style="object-position:50% 15%"><img src="img/u-6EPw_020.jpg" alt="" loading="lazy" style="object-position:45% 30%"></div>
  <div class="tag rv">בוגרי ובוגרות דובדבן, זו המשימה הבאה</div>
  <div class="num" id="count">217</div>
  <h2 class="rv">חניכים וחניכות. זה היעד שלנו.</h2>
@@ -161,12 +187,16 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <h2 class="rv">תחנות בסינגל</h2>
  <p class="lead rv">כל תחנה, סיפור של אחד מנופלי היחידה</p>
  <div class="mapwrap">{{MAP}}</div>
- <p class="after mid rv">החניכים שומרים על המסלול ועל מצפה לוחמים,</p>
- <p class="lead rv" style="margin-top:12px">אתרים שאלפי אנשים מבקרים בהם כל שנה.</p>
  <div class="att">© OpenStreetMap contributors</div>
 </div></section>
 
-<section class="vals tex"><div class="wrap">
+<section class="psplit">
+ <img src="img/f-singal-ride.jpg" alt="סינגל האופניים" loading="lazy">
+ <img src="img/f-mitzpe-flag.jpg" alt="מצפה לוחמים" loading="lazy" style="object-position:50% 40%">
+ <div class="cap"><div class="wrap rv"><p class="mid" style="font-family:B;color:var(--cream)">החניכים שומרים על המסלול<br>ועל מצפה לוחמים,</p><p class="lead">אתרים שאלפי אנשים מבקרים בהם כל שנה.</p></div></div>
+</section>
+
+<section class="vals light"><div class="wrap">
  <div class="tag rv">מה שהחניכים לוקחים מהיחידה</div>
  <h2 class="big rv">לאור ערכי דובדבן</h2>
  <div class="vgrid">
@@ -176,7 +206,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <p class="note rv">החניכים לומדים את מורשת הקרב מהלוחמים ומהמפקדים עצמם.</p>
 </div></section>
 
-<section class="found tex"><div class="wrap">
+<section class="found light"><div class="wrap">
  <div class="tag rv">מי הקים את המכינה</div>
  <h2 class="rv">לוחמי היחידה בעבר ובהווה</h2>
  <p class="lead rv">יחד עם מיקי מיכאלי, אביו של רס״ם עמרי מיכאלי ז״ל, הנהלת העמותה והמשפחות השכולות.</p>

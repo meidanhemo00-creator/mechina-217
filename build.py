@@ -17,7 +17,8 @@ pillars=[('home','חיים בלב הקהילה','החניכים גרים בקי�
 ('flame','עשייה ומורשת','החניכים שומרים על אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.'),
 ('comp','הכנה לשירות','כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי היחידה.'),
 ('link','קשר לכל החיים','הבוגרים חוזרים לפגוש את החניכים, וסגל המכינה מלווה אותם לאורך כל הדרך.')]
-PIL=''.join(f'<article class="card"><div class="ch"><span class="meta">0{i+1} / 05</span>{ic(k)}</div><h3>{h}</h3><p>{p}</p></article>' for i,(k,h,p) in enumerate(pillars))
+CI=['f-group-clean','u-I40q_118','f-mitzpe-flag','u-I40q_148','f-teens-walk']
+PIL=''.join(f'<article class="card"><div class="cimg"><img src="img/{CI[i]}.jpg" alt="" loading="lazy"></div><div class="ch"><span class="meta">0{i+1} / 05</span>{ic(k)}</div><h3>{h}</h3><p>{p}</p></article>' for i,(k,h,p) in enumerate(pillars))
 vals=[('u-I40q_081','דבקות במשימה','50% 50%'),('u-6EPw_112','יצירתיות','50% 35%'),('u-I40q_111','שאיפה למצוינות','62% 40%'),('u-I40q_135','ענווה','50% 35%')]
 VAL=''.join(f'<img class="vimg{" on" if n==0 else ""}" data-v="{n}" src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}">' for n,(f,v,pos) in enumerate(vals))
 VALW=''.join(f'<li class="vw{" on" if n==0 else ""}" data-v="{n}"><span class="meta">0{n+1}</span>{v}</li>' for n,(f,v,pos) in enumerate(vals))
