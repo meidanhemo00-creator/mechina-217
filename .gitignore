@@ -1,0 +1,6 @@
+shots/
+pal/
+src-*.html
+build-full.py
+*.mjs
+.DS_Store
