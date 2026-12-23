@@ -12,17 +12,18 @@ I={
 'link':'<rect x="10" y="36" width="46" height="28" rx="14"/><rect x="44" y="36" width="46" height="28" rx="14"/>',
 }
 def ic(k): return f'<svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{I[k]}</svg>'
-pillars=[('home','חיים בלב הקהילה','החניכים גרים בקיבוץ ומשתלבים במשפחות מאמצות ובחיי הקהילה המתחדשת.'),
-('rank','זהות ומנהיגות','מנהיגות, ציונות ומורשת, מפי מפקדים בכירים בעבר ובהווה ודמויות מרכזיות בחברה הישראלית.'),
-('flame','עשייה ומורשת','תחזוקה ותפעול של אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.'),
-('comp','הכנה לשירות','כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי דובדבן.'),
+pillars=[('home','חיים בלב הקהילה','החניכים גרים בקיבוץ, עם משפחות מאמצות, ומשתלבים בחיי הקהילה המתחדשת.'),
+('rank','זהות ומנהיגות','מפגשים עם מפקדים בכירים בעבר ובהווה ועם דמויות מפתח בחברה הישראלית.'),
+('flame','עשייה ומורשת','החניכים שומרים על אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.'),
+('comp','הכנה לשירות','כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי היחידה.'),
 ('link','קשר לכל החיים','הבוגרים חוזרים לפגוש את החניכים, וסגל המכינה מלווה אותם לאורך כל הדרך.')]
-PIL=''.join(f'<div class="rv"><span class="meta">0{i+1} / 05</span>{ic(k)}<h3>{h}</h3><p>{p}</p></div>' for i,(k,h,p) in enumerate(pillars))
+PIL=''.join(f'<article class="card"><div class="ch"><span class="meta">0{i+1} / 05</span>{ic(k)}</div><h3>{h}</h3><p>{p}</p></article>' for i,(k,h,p) in enumerate(pillars))
 vals=[('u-I40q_081','דבקות במשימה','50% 50%'),('u-6EPw_112','יצירתיות','50% 35%'),('u-I40q_111','שאיפה למצוינות','62% 40%'),('u-I40q_135','ענווה','50% 35%')]
-VAL=''.join(f'<figure class="rv"><img src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}"><figcaption><span class="meta">0{n+1} / 04</span>{v}</figcaption></figure>' for n,(f,v,pos) in enumerate(vals))
+VAL=''.join(f'<img class="vimg{" on" if n==0 else ""}" data-v="{n}" src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}">' for n,(f,v,pos) in enumerate(vals))
+VALW=''.join(f'<li class="vw{" on" if n==0 else ""}" data-v="{n}"><span class="meta">0{n+1}</span>{v}</li>' for n,(f,v,pos) in enumerate(vals))
 import sys
 SRC=sys.argv[1] if len(sys.argv)>1 else 'src.html'
 S=open(SRC,encoding='utf-8').read()
-for k,v in {'{{J}}':J,'{{MAP}}':MAP,'{{NAMES}}':names,'{{PIL}}':PIL,'{{VAL}}':VAL}.items(): S=S.replace(k,v)
+for k,v in {'{{J}}':J,'{{MAP}}':MAP,'{{NAMES}}':names,'{{PIL}}':PIL,'{{VAL}}':VAL,'{{VALW}}':VALW}.items(): S=S.replace(k,v)
 open('index.html','w',encoding='utf-8').write(S)
 print('built',len(S))
