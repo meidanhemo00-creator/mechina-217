@@ -21,14 +21,14 @@ p{text-wrap:balance}
 .big{font-size:clamp(54px,8vw,128px)}
 .mid{font-size:clamp(30px,4vw,58px);line-height:1.1}
 .tex{position:relative;background:var(--deep)}
-.tex::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(230,199,126,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(230,199,126,.06) 1px,transparent 1px);background-size:72px 72px;background-position:center top;-webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 .ticks::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(var(--wheat),var(--wheat)) 32px 32px/18px 1px no-repeat,linear-gradient(var(--wheat),var(--wheat)) 32px 32px/1px 18px no-repeat,linear-gradient(var(--wheat),var(--wheat)) calc(100% - 32px) calc(100% - 32px)/18px 1px no-repeat,linear-gradient(var(--wheat),var(--wheat)) calc(100% - 32px) calc(100% - 50px)/1px 18px no-repeat;opacity:.7}
 .bar{position:fixed;z-index:50;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;font-family:B;font-size:14px;letter-spacing:.12em;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
 .bar.solid{background:rgba(20,26,14,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 32px;border-bottom-color:var(--hair)}
 .bar .btn{font-size:15px;padding:9px 20px 10px;letter-spacing:0}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%;animation:kb 22s ease-out both}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(14,18,9,.25),rgba(14,18,9,.75))}
 .hero .wrap{animation:up 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
@@ -36,6 +36,15 @@ p{text-wrap:balance}
 .hero .logo{width:96px;margin:0 auto 30px}
 .scroll{position:absolute;z-index:3;bottom:28px;left:50%;width:1px;height:56px;margin-left:-.5px;background:linear-gradient(var(--wheat),transparent);transform-origin:top;animation:sc 2.2s ease-in-out infinite}
 @keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.strip{position:relative;overflow:hidden;background:var(--deep);border-block:1px solid var(--hair);padding:18px 0;direction:ltr}
+.strip .run{display:flex;width:max-content;animation:mq 38s linear infinite}
+.strip .set{display:flex;align-items:center;gap:84px;padding-inline:42px}
+.strip img{height:38px;width:auto;opacity:.85}.strip img.tz{height:48px}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:14vw;z-index:2;pointer-events:none}
+.strip::before{left:0;background:linear-gradient(90deg,var(--deep),transparent)}.strip::after{right:0;background:linear-gradient(-90deg,var(--deep),transparent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:700px){.strip{padding:14px 0}.strip .set{gap:52px;padding-inline:26px}.strip img{height:30px}.strip img.tz{height:38px}}
+@media (prefers-reduced-motion:reduce){.strip .run{animation:none}}
 .stmt{padding:22vh 0 20vh}
 .stmt h2 .w{color:rgba(245,239,223,.14);transition:color .5s}
 .stmt h2 .w.on{color:var(--cream)}
@@ -118,7 +127,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
 
 /* light sections */
 .light{position:relative;background:#F2EADB url(img/paper-sand.jpg) center/900px;color:var(--deep)}
-.light::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(20,26,14,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,14,.07) 1px,transparent 1px);background-size:72px 72px;-webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+
 .light .lead,.light p{color:rgba(20,26,14,.72)}
 .light .tag{color:#7A5A1E;border-color:rgba(122,90,30,.5)}
 .light .meta{color:#7A5A1E}
@@ -146,7 +155,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
 <main>
 
 <section class="hero ticks">
- <img src="img/f-dusk-loop.jpg" alt="לוחמי דובדבן בשקיעה" fetchpriority="high">
+ <video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <div class="wrap">
   <img class="logo" src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה">
   <h1 class="huge">לאורם.</h1>
@@ -155,6 +164,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <div class="scroll"></div>
 </section>
 
+<div class="strip" aria-label="שותפים"><div class="run"><div class="set"><img class="tz" src="img/up-tzalir-cream.png" alt="קרן צליר"><img src="img/up-tsav-cream.png" alt="צו הלב"><img src="img/up-duv-cream.png" alt="עמותת דובדבן"><img src="img/up-unit-cream.png" alt="יחידת דובדבן"><img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה"><img class="tz" src="img/up-tzalir-cream.png" alt="קרן צליר"><img src="img/up-tsav-cream.png" alt="צו הלב"><img src="img/up-duv-cream.png" alt="עמותת דובדבן"><img src="img/up-unit-cream.png" alt="יחידת דובדבן"><img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה"></div><div class="set" aria-hidden="true"><img class="tz" src="img/up-tzalir-cream.png" alt="קרן צליר"><img src="img/up-tsav-cream.png" alt="צו הלב"><img src="img/up-duv-cream.png" alt="עמותת דובדבן"><img src="img/up-unit-cream.png" alt="יחידת דובדבן"><img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה"><img class="tz" src="img/up-tzalir-cream.png" alt="קרן צליר"><img src="img/up-tsav-cream.png" alt="צו הלב"><img src="img/up-duv-cream.png" alt="עמותת דובדבן"><img src="img/up-unit-cream.png" alt="יחידת דובדבן"><img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה"></div></div></div>
 <section class="stmt light"><div class="wrap">
  <div class="tag rv">07.10.2023</div>
  <h2 class="huge" id="words">בלי פקודה ובלי חובה.</h2>
