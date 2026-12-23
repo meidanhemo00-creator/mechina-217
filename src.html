@@ -229,13 +229,6 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  <div class="prog"><b id="prog"></b></div>
 </div></section>
 
-<section class="singel tex" id="singel"><div class="wrap">
- <div class="num rv">32</div>
- <h2 class="rv">תחנות בסינגל</h2>
- <p class="lead rv">כל תחנה, סיפור של אחד מנופלי היחידה</p>
- <div class="mapwrap">{{MAP}}</div>
- <div class="att">© OpenStreetMap contributors</div>
-</div></section>
 
 <section class="psplit">
  <video src="img/flag.mp4" poster="img/flag-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
@@ -289,9 +282,6 @@ const ws=[...W.querySelectorAll('.w')];
 const C=document.getElementById('count');let counted=false;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!counted&&!RM){counted=true;const t0=performance.now();
  const f=t=>{const k=Math.min(1,(t-t0)/1800);C.textContent=Math.round(217*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.5}).observe(C);
-const S=document.getElementById('singel'),routes=[...S.querySelectorAll('.mapsvg g[stroke-width="5"] path,.mapsvg g[stroke-width="5"] polyline')];
-routes.forEach(p=>{const L=Math.ceil(p.getTotalLength());p.classList.add('route');p.style.strokeDasharray=L;p.style.strokeDashoffset=RM?0:L});
-new IntersectionObserver(es=>{if(es[0].isIntersecting)routes.forEach(p=>p.style.strokeDashoffset=0)},{threshold:.35}).observe(S.querySelector('.mapwrap'));
 const N=document.getElementById('names');new IntersectionObserver(es=>{if(es[0].isIntersecting)N.classList.add('go')},{threshold:.2}).observe(N);
 const VL=[...document.querySelectorAll('.vw')],VI=[...document.querySelectorAll('.vimg')];let vi=0,vt;
 function setV(n){vi=n;VL.forEach(x=>x.classList.toggle('on',+x.dataset.v===n));VI.forEach(x=>x.classList.toggle('on',+x.dataset.v===n))}
