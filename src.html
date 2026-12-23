@@ -4,6 +4,7 @@
 <title>מכינת 217 · כפר עזה · לתרומה</title>
 <style>
 @font-face{font-family:M;src:url(fonts/telaviv-modernist.woff2);font-display:swap}
+@font-face{font-family:E;src:url(fonts/telaviv-eclectic.otf);font-display:swap}
 @font-face{font-family:B;src:url(fonts/telaviv-modernist-bold.woff2);font-display:swap}
 :root{--deep:#383D29;--forest:#303421;--cream:#F5EFDF;--wheat:#D8BE86;--hair:rgba(230,199,126,.28);--soft:rgba(245,239,223,.62)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -153,6 +154,8 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
 .names.light{background:#E9E4D6 url(img/sky2.jpg) center/cover}
 .names.light::before{content:"";position:absolute;inset:0;background:rgba(245,239,223,.32);pointer-events:none}
 .names.light>*{position:relative}
+.names.light::before{background:linear-gradient(rgba(56,61,41,.45),rgba(56,61,41,.1) 30%,rgba(245,239,223,.32) 55%)}
+.names h2.huge{font-family:E;font-weight:normal;color:#F3E8CF;font-size:clamp(110px,17vw,260px);line-height:1}
 
 
 /* photo strip in goal */
@@ -190,7 +193,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
 </div><p class="cap">רס״ן בן ברונשטיין ז״ל, מפקד פלגה ביחידה, מתדרך את חייליו לפני הכניסה לקרבות בכפר עזה.</p></section>
 
 <section class="field" id="field"><div class="stick">
- <video src="img/field.mp4" poster="img/field-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+ <video src="img/field.mp4" poster="img/field-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <div class="wrap" style="width:100%"><p class="q">מהר מאוד הבנו שאם נעסוק רק באובדן, נאפשר לאסון להגדיר את העתיד.</p></div>
  <div class="ans"><div class="wrap"><div class="rule"></div><h2 class="big">אז בחרנו לבנות.</h2><p class="lead" style="color:var(--wheat);font-family:B">מכינת 217, בלב כפר עזה.</p></div></div>
 </div></section>
@@ -288,5 +291,15 @@ function tick(){
   const c=Math.min(cards.length-1,Math.round(i0+te));cards.forEach((x,i)=>x.classList.toggle('on',i===c))}
 }
 addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+</script>
+<script>
+(function(){const vs=[...document.querySelectorAll('video')];
+vs.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';});
+const go=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+vs.forEach(go);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target)}),{threshold:.05});vs.forEach(v=>io.observe(v));
+const kick=()=>vs.forEach(go);['touchstart','pointerdown','scroll','keydown'].forEach(t=>addEventListener(t,kick,{passive:true,once:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+})();
 </script>
 </body></html>
