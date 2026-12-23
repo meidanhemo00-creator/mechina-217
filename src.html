@@ -60,8 +60,8 @@ p{text-wrap:balance}
 .stmt .ben figcaption{margin-top:14px;font-size:14px;color:rgba(245,239,223,.6);text-wrap:balance}
 @media (max-width:700px){.stmt{padding:13vh 0 11vh}.stmt .clockwrap{margin-bottom:5vh;gap:10px}.stmt .clock{height:58px}.stmt .ben{margin:7vh -32px 0}.stmt .ben figcaption{padding:0 24px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.stmt .clock .colon{animation:none}}
-.stmt .bwrap{position:relative;overflow:hidden}.stmt .bwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 26% 70% at 37% 52%,rgba(31,32,30,0) 40%,rgba(31,32,30,.38) 100%)}
-.stmt .aura{position:absolute;left:37%;top:50%;width:32%;height:118%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,222,160,.75),rgba(255,200,120,.38) 50%,rgba(255,190,100,0));animation:aura 4.5s ease-in-out infinite}
+.stmt .bwrap{position:relative;overflow:hidden}.stmt .bwrap::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(31,32,30,.32)}.stmt .bwrap .cut{position:absolute;left:27.375%;top:8.549%;width:21.000%;height:91.451%;z-index:3;display:block}
+.stmt .aura{position:absolute;z-index:2;left:37.88%;top:54.27%;width:34%;height:120%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,222,160,.75),rgba(255,200,120,.38) 50%,rgba(255,190,100,0));animation:aura 4.5s ease-in-out infinite}
 @keyframes aura{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-51.5%) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.stmt .aura{animation:none}}
 .stmt h2 .w{color:rgba(245,239,223,.2);transition:color .5s}
@@ -205,7 +205,7 @@ footer{font-size:13px;padding:22px;opacity:.55;border-top:1px solid var(--hair)}
  {{CLOCK}}
  <h2 class="huge" id="words">בלי פקודה ובלי חובה.</h2>
  <p class="lead rv">בבוקר ה-7 באוקטובר לוחמי דובדבן היו בין הראשונים שנכנסו לכפר עזה ונלחמו. משם נולדה מכינת 217, בהובלת לוחמי היחידה, המשפחות השכולות ועמותת דובדבן.</p>
- <figure class="ben rv"><div class="bwrap"><img src="img/ben-oct7.jpg" alt="רס״ן בן ברונשטיין ז״ל מתדרך את חייליו" loading="lazy"><span class="aura" aria-hidden="true"></span></div><figcaption>רס״ן בן ברונשטיין ז״ל, מפקד פלגה ביחידה, מתדרך את חייליו לפני הכניסה לקרבות בכפר עזה.</figcaption></figure>
+ <figure class="ben rv"><div class="bwrap"><img src="img/ben-oct7.jpg" alt="רס״ן בן ברונשטיין ז״ל מתדרך את חייליו" loading="lazy"><span class="aura" aria-hidden="true"></span><img class="cut" src="img/ben-cut.png" alt="" aria-hidden="true" loading="lazy"></div><figcaption>רס״ן בן ברונשטיין ז״ל, מפקד פלגה ביחידה, מתדרך את חייליו לפני הכניסה לקרבות בכפר עזה.</figcaption></figure>
 </div></section>
 
 <section class="field" id="field"><div class="stick">
