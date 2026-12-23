@@ -92,38 +92,65 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px s
  .split{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.split img{aspect-ratio:4/5;height:auto}.split .cap{position:static;padding:36px 32px 64px;background:var(--deep)}
  .partners{gap:28px}.partners img{height:40px}.partners img.tz{height:54px}
 }
+
+/* v2: centred + hi-tech */
+.wrap{text-align:center}
+.lead{margin-inline:auto}
+.band .wrap{padding:16vh 32px}
+.band::after{background:linear-gradient(180deg,rgba(14,18,9,.55),rgba(14,18,9,.35) 45%,rgba(14,18,9,.75))}
+.band.dim::after{background:rgba(14,18,9,.66)}
+.band{border-top:1px solid rgba(230,199,126,.35)}
+.band::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+ linear-gradient(var(--wheat),var(--wheat)) 32px 32px/18px 1px no-repeat,linear-gradient(var(--wheat),var(--wheat)) 32px 32px/1px 18px no-repeat,
+ linear-gradient(var(--wheat),var(--wheat)) calc(100% - 32px) calc(100% - 32px)/18px 1px no-repeat,linear-gradient(var(--wheat),var(--wheat)) calc(100% - 32px) calc(100% - 32px)/1px 18px no-repeat;opacity:.8}
+.hero::before{display:none}
+.tag{display:inline-block;font-family:B;font-size:14px;letter-spacing:.12em;color:var(--wheat);border:1px solid rgba(230,199,126,.6);padding:7px 14px 8px;margin-bottom:28px;direction:rtl;unicode-bidi:plaintext}
+.idx{position:absolute;z-index:4;bottom:26px;left:50%;transform:translateX(-50%);font-family:B;font-size:12px;letter-spacing:.24em;color:var(--wheat);direction:ltr;opacity:.85}
+.q{font-family:B;font-size:clamp(26px,3vw,44px);line-height:1.3;max-width:980px;margin:0 auto}
+.rule{width:1px;height:70px;background:var(--wheat);margin:36px auto}
+.pil{background:none;padding:0;border-top:0;margin-top:60px;gap:0}
+.pil>div{text-align:center;padding:30px 18px 0;border-inline-start:1px solid rgba(230,199,126,.3);border-top:1px solid rgba(230,199,126,.3)}
+.pil .ic{margin:16px auto 18px}
+.singel .num{text-align:center}
+.singel .wrap{padding-top:9vh}.singel .mapsvg{transform:translateY(16%)}.singel::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,18,9,.75),rgba(14,18,9,0) 45%)}.singel .wrap{z-index:3}
+@media (max-width:860px){.singel{min-height:120svh}.singel .mapsvg{transform:translateY(22%)}}
+.vg figcaption{text-align:center}
+.strips .tag{margin-bottom:22px}
+@media (max-width:860px){.band .wrap{padding:14vh 24px}.pil>div{display:block;text-align:center;border-inline-start:0}.pil .ic{margin:12px auto}}
 </style></head><body>
 <div class="grain"></div>
 <main>
 
-<section class="band hero">
+<section class="band hero mid">
  <img class="bg" src="img/f-dusk-loop.jpg" alt="לוחמי דובדבן בשקיעה" style="object-position:44% 50%" fetchpriority="high">
  <div class="bar"><span>מכינת 217 · כפר עזה</span><span class="meta">31°29′N 34°32′E</span><a class="btn" href="https://www.jgive.com/new/he/ils/donation-targets/180637" target="_blank" rel="noopener">לתרומה</a></div>
  <div class="wrap">
-  <img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה" style="width:110px;margin-bottom:34px">
+  <img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה" style="width:104px;margin:0 auto 34px">
   <h1 class="huge">לאורם.</h1>
   <p class="lead">מכינת 217 בכפר עזה, לזכר כל נופלי דובדבן מיום הקמת היחידה ועד היום.</p>
   <a class="btn" href="https://www.jgive.com/new/he/ils/donation-targets/180637" target="_blank" rel="noopener" style="margin-top:34px">להצטרף למשימה</a>
  </div>
+ <div class="idx">01 / 07</div>
 </section>
 
-<section class="band">
- <img class="bg par" src="img/f-kfar-flags.jpg" alt="כפר עזה" loading="lazy" style="object-position:50% 40%">
+<section class="band mid">
+ <img class="bg par" src="img/u-I40q_016.jpg" alt="" loading="lazy" style="object-position:50% 40%">
  <div class="wrap rv">
-  <div class="kick" style="direction:ltr;text-align:right">07.10.2023</div>
+  <div class="tag">07.10.2023</div>
   <h2 class="big">בלי פקודה<br>ובלי חובה.</h2>
   <p class="lead">בבוקר ה-7 באוקטובר לוחמי דובדבן היו בין הראשונים שנכנסו לכפר עזה ונלחמו. משם נולדה מכינת 217, בהובלת לוחמי היחידה, המשפחות השכולות ועמותת דובדבן.</p>
  </div>
+ <div class="idx">02 / 07</div>
 </section>
 
 <section class="band dim mid">
- <img class="bg par" src="img/u-I40q_133.jpg" alt="" loading="lazy">
- <div class="wrap rv"><div style="width:96px;height:4px;background:var(--wheat);margin-bottom:34px"></div><h2 class="mid-h" style="max-width:980px">מהר מאוד הבנו שאם נעסוק רק באובדן, נאפשר לאסון להגדיר את העתיד.</h2></div>
-</section>
-
-<section class="band top-dark">
  <img class="bg par" src="img/u-I40q_144.jpg" alt="" loading="lazy" style="object-position:50% 60%">
- <div class="wrap rv"><h2 class="big">אז בחרנו<br>לבנות.</h2><div class="mid-h" style="font-family:B;font-size:clamp(26px,3vw,44px);color:var(--wheat);margin-top:24px">מכינת 217, בלב כפר עזה.</div></div>
+ <div class="wrap rv">
+  <p class="q">מהר מאוד הבנו שאם נעסוק רק באובדן, נאפשר לאסון להגדיר את העתיד.</p>
+  <div class="rule"></div>
+  <h2 class="big">אז בחרנו לבנות.</h2>
+ </div>
+ <div class="idx">03 / 07</div>
 </section>
 
 <section class="strips">
@@ -131,26 +158,21 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px s
  <img src="img/f-teens-walk.jpg" alt="חניכי המכינה" loading="lazy" style="object-position:38% 40%">
  <img src="img/u-6EPw_020.jpg" alt="" loading="lazy" style="object-position:45% 30%">
  <div class="in rv">
-  <div class="kick">בוגרי ובוגרות דובדבן, זו המשימה הבאה</div>
+  <div class="tag">בוגרי ובוגרות דובדבן, זו המשימה הבאה</div>
   <div class="num">217</div>
   <h2>חניכים וחניכות. זה היעד שלנו.</h2>
   <a class="btn" href="https://www.jgive.com/new/he/ils/donation-targets/180637" target="_blank" rel="noopener">אני רוצה לתרום</a>
  </div>
 </section>
 
-<section class="band">
- <img class="bg par" src="img/f-teens-walk.jpg" alt="חניכי המכינה בקיבוץ" loading="lazy" style="object-position:50% 30%">
+<section class="band dim mid">
+ <img class="bg par" src="img/f-teens-walk.jpg" alt="" loading="lazy" style="object-position:50% 30%">
  <div class="wrap">
-  <div class="kick rv">ספטמבר 2026 · מחזור א׳</div>
-  <h2 class="big rv">שנה אחת<br>במכינה</h2>
-  <div class="pil"><div class="rv"><span class="meta">01 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46 L50 12 L90 46"/><path d="M20 38 V88 H80 V38"/><path d="M42 88 V62 H58 V88"/></svg><h3>חיים בלב הקהילה</h3><p>החניכים גרים בקיבוץ ומשתלבים במשפחות מאמצות ובחיי הקהילה המתחדשת.</p></div><div class="rv"><span class="meta">02 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30 L50 12 L86 30"/><path d="M14 52 L50 34 L86 52"/><path d="M14 74 L50 56 L86 74"/></svg><h3>זהות ומנהיגות</h3><p>מנהיגות, ציונות ומורשת, מפי מפקדים בכירים בעבר ובהווה ודמויות מרכזיות בחברה הישראלית.</p></div><div class="rv"><span class="meta">03 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10 C62 28 70 36 70 52 A20 20 0 0 1 30 52 C30 40 40 34 44 24 C48 34 54 36 50 10Z"/><path d="M28 88 H72"/><path d="M36 78 H64"/></svg><h3>עשייה ומורשת</h3><p>תחזוקה ותפעול של אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.</p></div><div class="rv"><span class="meta">04 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><path d="M50 22 L60 50 L50 78 L40 50Z"/><path d="M50 6 V14 M50 86 V94 M6 50 H14 M86 50 H94"/></svg><h3>הכנה לשירות</h3><p>כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי דובדבן.</p></div><div class="rv"><span class="meta">05 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="36" width="46" height="28" rx="14"/><rect x="44" y="36" width="46" height="28" rx="14"/></svg><h3>קשר לכל החיים</h3><p>הבוגרים חוזרים לפגוש את החניכים, וסגל המכינה מלווה אותם לאורך כל הדרך.</p></div></div>
+  <div class="tag rv">מחזור א׳</div>
+  <h2 class="big rv">שנה אחת במכינה</h2>
+  <div class="pil rv"><div class="rv"><span class="meta">01 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46 L50 12 L90 46"/><path d="M20 38 V88 H80 V38"/><path d="M42 88 V62 H58 V88"/></svg><h3>חיים בלב הקהילה</h3><p>החניכים גרים בקיבוץ ומשתלבים במשפחות מאמצות ובחיי הקהילה המתחדשת.</p></div><div class="rv"><span class="meta">02 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30 L50 12 L86 30"/><path d="M14 52 L50 34 L86 52"/><path d="M14 74 L50 56 L86 74"/></svg><h3>זהות ומנהיגות</h3><p>מנהיגות, ציונות ומורשת, מפי מפקדים בכירים בעבר ובהווה ודמויות מרכזיות בחברה הישראלית.</p></div><div class="rv"><span class="meta">03 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10 C62 28 70 36 70 52 A20 20 0 0 1 30 52 C30 40 40 34 44 24 C48 34 54 36 50 10Z"/><path d="M28 88 H72"/><path d="M36 78 H64"/></svg><h3>עשייה ומורשת</h3><p>תחזוקה ותפעול של אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.</p></div><div class="rv"><span class="meta">04 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><path d="M50 22 L60 50 L50 78 L40 50Z"/><path d="M50 6 V14 M50 86 V94 M6 50 H14 M86 50 H94"/></svg><h3>הכנה לשירות</h3><p>כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי דובדבן.</p></div><div class="rv"><span class="meta">05 / 05</span><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="36" width="46" height="28" rx="14"/><rect x="44" y="36" width="46" height="28" rx="14"/></svg><h3>קשר לכל החיים</h3><p>הבוגרים חוזרים לפגוש את החניכים, וסגל המכינה מלווה אותם לאורך כל הדרך.</p></div></div>
  </div>
-</section>
-
-<section class="split">
- <img src="img/f-group-clean.jpg" alt="חניכי מחזור א׳ בכפר עזה" loading="lazy" style="object-position:42% 50%">
- <img src="img/f-teens-three.jpg" alt="חניכי המכינה" loading="lazy" style="object-position:50% 0%">
- <div class="cap"><div class="wrap rv"><div class="kick">ספטמבר 2026</div><h2 class="big">מחזור א׳ כבר בפנים.</h2></div></div>
+ <div class="idx">04 / 07</div>
 </section>
 
 <section class="singel">
@@ -168,22 +190,17 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px s
  <div class="wrap rv">
   <div class="num">32</div>
   <h2>תחנות לאורך הסינגל</h2>
-  <p class="lead" style="margin-top:6px">כל תחנה מספרת את סיפורו של אחד מנופלי דובדבן. החניכים שומרים על המסלול.</p>
+  <p class="lead">כל תחנה מספרת את סיפורו של אחד מנופלי דובדבן. החניכים שומרים על המסלול.</p>
  </div>
  <div class="att">© OpenStreetMap contributors</div>
-</section>
-
-<section class="split">
- <img src="img/f-mitzpe-flag.jpg" alt="מצפה לוחמים" loading="lazy" style="object-position:50% 40%">
- <img src="img/f-singal-ride.jpg" alt="סינגל האופניים" loading="lazy">
- <div class="cap"><div class="wrap rv"><h2 class="mid-h">החניכים שומרים על המסלול<br>ועל מצפה לוחמים,</h2><p class="lead">אתרים שאלפי אנשים מבקרים בהם כל שנה.</p></div></div>
+ <div class="idx">05 / 07</div>
 </section>
 
 <section class="vals"><div class="wrap">
- <div class="kick rv">מה שהחניכים לוקחים מהיחידה</div>
+ <div class="tag rv">מה שהחניכים לוקחים מהיחידה</div>
  <h2 class="big rv">לאור ערכי דובדבן</h2>
  <div class="vg"><figure class="rv"><img src="img/u-I40q_081.jpg" alt="" loading="lazy" style="object-position:50% 50%"><figcaption><span class="meta">01 / 04</span>דבקות במשימה</figcaption></figure><figure class="rv"><img src="img/u-6EPw_112.jpg" alt="" loading="lazy" style="object-position:50% 35%"><figcaption><span class="meta">02 / 04</span>יצירתיות</figcaption></figure><figure class="rv"><img src="img/u-I40q_111.jpg" alt="" loading="lazy" style="object-position:62% 40%"><figcaption><span class="meta">03 / 04</span>שאיפה למצוינות</figcaption></figure><figure class="rv"><img src="img/u-I40q_135.jpg" alt="" loading="lazy" style="object-position:50% 35%"><figcaption><span class="meta">04 / 04</span>ענווה</figcaption></figure></div>
-</div></section>
+</div><div class="idx">06 / 07</div></section>
 
 <section class="names">
  <img class="bg" src="img/u-I40q_109.jpg" alt="" loading="lazy">
@@ -193,7 +210,7 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px s
  </div>
 </section>
 
-<section class="band c">
+<section class="band mid">
  <img class="bg par" src="img/u-I40q_007.jpg" alt="" loading="lazy" style="object-position:50% 40%">
  <div class="wrap rv">
   <h2 class="big">כל תרומה מקרבת<br>אותנו ליעד.</h2>
@@ -206,6 +223,7 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px s
    <img src="img/up-unit-cream.png" alt="יחידת דובדבן">
   </div>
  </div>
+ <div class="idx">07 / 07</div>
 </section>
 </main>
 <footer>מכינה קדם צבאית · קיבוץ כפר עזה · © 2026 מכינת 217</footer>
