@@ -1,7 +1,7 @@
 import json,html,re
 F=json.load(open('/Users/meidis/Developer/mechinat-217-site/assets/fallen.json',encoding='utf-8'))
 J='https://www.jgive.com/new/he/ils/donation-targets/180637'
-MAP=open('img/map.svg').read().replace('#4E5A3A','#8C7A66').replace('#C9C3A3','#E2D5BE').replace('#8C8A6A','#B5A48C').replace('#7C8C9A','#C9A27A').replace('#F1E8D6','#F6EFE3').replace('font-family="N"','font-family="N,sans-serif"')
+MAP=open('img/map-dark.svg').read().replace('font-family="Arial"','font-family="B,sans-serif"')
 MAP=re.sub(r'<svg ([^>]*?)width="1080" height="1350"',r'<svg \1class="mapsvg"',MAP,1)
 names=''.join(f'<span>{html.escape(x["name"])}</span>' for k in ('G_UNIT','G_WARS','G_TERROR') for x in F[k])
 I={
@@ -17,9 +17,9 @@ pillars=[('home','חיים בלב הקהילה','החניכים גרים בקי�
 ('flame','עשייה ומורשת','תחזוקה ותפעול של אתרי ההנצחה והמורשת, מהמצפה ועד סינגל האופניים.'),
 ('comp','הכנה לשירות','כושר קרבי, ניווטים ומפגשים אישיים עם לוחמי דובדבן.'),
 ('link','קשר לכל החיים','הבוגרים חוזרים לפגוש את החניכים, וסגל המכינה מלווה אותם לאורך כל הדרך.')]
-PIL=''.join(f'<div><span class="meta">0{i+1}</span>{ic(k)}<h3>{h}</h3></div>' for i,(k,h,p) in enumerate(pillars))
-vals=[('6EPw_112','דבקות במשימה','50% 40%'),('I40q_081','יצירתיות','50% 35%'),('I40q_111','שאיפה למצוינות','50% 40%'),('I40q_135','ענווה','50% 40%')]
-VAL=''.join(f'<figure class="rv"><div class="fr"><i></i><img src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}"></div><figcaption><span class="meta">0{n+1} / 04</span>{v}</figcaption></figure>' for n,(f,v,pos) in enumerate(vals))
+PIL=''.join(f'<div class="rv"><span class="meta">0{i+1} / 05</span>{ic(k)}<h3>{h}</h3><p>{p}</p></div>' for i,(k,h,p) in enumerate(pillars))
+vals=[('u-I40q_081','דבקות במשימה','50% 50%'),('u-6EPw_112','יצירתיות','50% 35%'),('u-I40q_111','שאיפה למצוינות','62% 40%'),('u-I40q_135','ענווה','50% 35%')]
+VAL=''.join(f'<figure class="rv"><img src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}"><figcaption><span class="meta">0{n+1} / 04</span>{v}</figcaption></figure>' for n,(f,v,pos) in enumerate(vals))
 import sys
 SRC=sys.argv[1] if len(sys.argv)>1 else 'src.html'
 S=open(SRC,encoding='utf-8').read()

@@ -5,198 +5,191 @@
 <style>
 @font-face{font-family:M;src:url(fonts/telaviv-modernist.woff2);font-display:swap}
 @font-face{font-family:B;src:url(fonts/telaviv-modernist-bold.woff2);font-display:swap}
-:root{--ink:#2A1D15;--red:#B13210;--orange:#D9813A;--sand:#F2EADB;--cream:#FAF5EC;--line:rgba(42,29,21,.18)}
+:root{--deep:#141A0E;--cream:#F5EFDF;--wheat:#E6C77E;--line:rgba(245,239,223,.4)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:M,sans-serif;color:var(--ink);background:#F6E4CF;font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(170deg,var(--g1,#FDFAF5) 0%,var(--g2,#F9F4EB) 48%,var(--g3,#F4ECDF) 100%)}
-.sky::before,.sky::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
-.sky::before{width:70vmax;height:70vmax;background:radial-gradient(circle,var(--glow,#EFE3CF),transparent 65%);top:-20vmax;right:-15vmax;animation:drift1 26s ease-in-out infinite alternate}
-.sky::after{width:60vmax;height:60vmax;background:radial-gradient(circle,var(--glow2,#E4D3B8),transparent 65%);bottom:-25vmax;left:-20vmax;animation:drift2 32s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(-18vw,22vh) scale(1.15)}}
-@keyframes drift2{to{transform:translate(20vw,-18vh) scale(1.1)}}
-.fields{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(img/fields.svg) 50% 0/1800px repeat;mix-blend-mode:multiply;opacity:.7}
-.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero>img{animation:kb 22s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.par{will-change:transform}
-.mapbox{background:rgba(250,245,236,.75)!important}
+body{font-family:M,sans-serif;color:var(--cream);background:var(--deep);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:B;font-weight:normal;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:B;font-weight:normal;line-height:.98;text-wrap:balance}
 p{text-wrap:pretty}
-main{position:relative;z-index:1}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative}
-.meta{font-family:B;font-size:13px;letter-spacing:.14em;direction:ltr;unicode-bidi:plaintext}
-.btn{display:inline-block;font-family:B;font-size:20px;color:var(--cream);background:var(--red);padding:15px 34px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
-.btn:hover{background:#962a0c}.btn:active{transform:scale(.97)}
-/* route */
-#route{position:absolute;top:0;left:0;z-index:3;pointer-events:none;overflow:visible}
-#route .base{stroke:rgba(177,50,16,.16);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;fill:none}
-#route .live{stroke:var(--red);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#route .st circle{fill:var(--sand);stroke:var(--red);stroke-width:3}
-#route .st text{font-family:B;font-size:11px;fill:var(--red);text-anchor:middle;dominant-baseline:central}
-#route .st{opacity:.25;transition:opacity .4s}
-#route .st.on{opacity:1}
-/* bracket frame */
-.fr{position:relative}
-.fr::before,.fr::after,.fr>i::before,.fr>i::after{content:"";position:absolute;width:26px;height:26px;border:2.5px solid var(--cream);z-index:3}
-.fr::before{top:14px;right:14px;border-left:0;border-bottom:0}
-.fr::after{top:14px;left:14px;border-right:0;border-bottom:0}
-.fr>i::before{bottom:14px;right:14px;border-left:0;border-top:0}
-.fr>i::after{bottom:14px;left:14px;border-right:0;border-top:0}
-.fr .tag{position:absolute;z-index:3;bottom:18px;left:52px;color:var(--cream);opacity:.9}
-/* hero */
-.hero{position:relative;height:100svh;min-height:640px;color:var(--cream);overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,12,8,.4),rgba(20,12,8,0) 35%,rgba(20,12,8,.7))}
-.hero .top{position:absolute;top:24px;inset-inline:28px;z-index:4;display:flex;justify-content:space-between;align-items:center}
-.hero .top .btn{font-size:15px;padding:9px 20px}
-.hero .in{position:absolute;z-index:4;bottom:12vh;inset-inline:0;text-align:center}
-.hero .logo{width:120px;margin:0 auto 26px}
-.hero h1{font-size:clamp(80px,14vw,180px)}
-.hero p{font-size:clamp(18px,2vw,22px);margin:10px auto 30px;max-width:520px;text-wrap:balance}
-/* story */
-.story{padding:20vh 0 14vh}
-.story .g{display:grid;grid-template-columns:7fr 5fr;gap:5vw;align-items:end}
-.story .fr img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%}
-.pin{position:absolute;z-index:4;top:38%;right:30%;display:flex;align-items:center;gap:10px;color:var(--cream)}
-.pin b{width:22px;height:22px;border-radius:50%;border:3px solid var(--cream);background:var(--red);box-shadow:0 0 0 7px rgba(177,50,16,.35)}
-.story h2{font-size:clamp(46px,5vw,72px);color:var(--red);white-space:nowrap}
-.story p{margin-top:22px}
-.story .q{font-family:B;font-size:clamp(23px,2.4vw,30px);line-height:1.3;margin-top:30px;padding-top:24px;border-top:2px solid var(--red)}
-/* tally */
-.tally{padding:12vh 0 16vh;text-align:center}
-.tally .num{font-family:B;font-size:clamp(150px,24vw,320px);line-height:.8;color:var(--red);direction:ltr}
-.tally h2{font-size:clamp(34px,4vw,54px);margin:22px 0 46px}
-#marks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 20px;max-width:900px;margin:0 auto 54px;direction:ltr}
-#marks svg{width:46px;height:40px}
-#marks path{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;fill:none;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s ease}
-#marks.go path{stroke-dashoffset:0}
-#marks path.x{stroke:var(--red)}
-.tally .cap{font-size:15px;opacity:.7;margin:-30px 0 40px}
-/* year */
-.year{padding:12vh 0}
-.year h2{font-size:clamp(44px,5.4vw,74px);text-align:center}
-.legend{display:grid;grid-template-columns:repeat(5,1fr);margin-top:60px;border-top:2px solid var(--ink)}
-.legend>div{padding:24px 12px;text-align:center;border-inline-start:1px solid var(--line)}
-.legend>div:first-child{border:0}
-.legend .ic{width:54px;height:54px;color:var(--red);margin:0 auto 14px}
-.legend h3{font-size:22px;white-space:nowrap}
-.legend .meta{display:block;color:var(--red);margin-bottom:12px;font-size:12px}
+.meta{font-family:B;font-size:13px;letter-spacing:.14em;direction:ltr;unicode-bidi:plaintext;color:var(--wheat)}
+.kick{font-family:B;font-size:clamp(18px,1.8vw,23px);color:var(--wheat);margin-bottom:18px}
+.btn{display:inline-block;font-family:B;font-size:20px;color:var(--deep);background:var(--wheat);padding:16px 34px 17px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{background:#F0D693}.btn:active{transform:scale(.97)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:3}
+/* full-bleed photo band */
+.band{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.band>img.bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,18,9,.45),rgba(14,18,9,0) 30%,rgba(14,18,9,.15) 55%,rgba(14,18,9,.9))}
+.band.top-dark::after{background:linear-gradient(180deg,rgba(14,18,9,.9),rgba(14,18,9,.3) 50%,rgba(14,18,9,.6))}
+.band.dim::after{background:rgba(14,18,9,.62)}
+.band .wrap{width:100%;padding-bottom:12vh}
+.band.top-dark{align-items:flex-start}.band.top-dark .wrap{padding:18vh 32px 0}
+.band.mid{align-items:center}.band.mid .wrap{padding:0 32px}
+.bar{position:absolute;z-index:5;top:26px;inset-inline:32px;display:flex;justify-content:space-between;align-items:center;font-family:B;font-size:14px;letter-spacing:.14em;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.bar .btn{font-size:15px;padding:9px 20px 10px;letter-spacing:0}
+.huge{font-size:clamp(84px,15vw,230px)}
+.big{font-size:clamp(60px,9vw,150px)}
+.mid-h{font-size:clamp(40px,5.4vw,84px);line-height:1.08}
+.lead{font-size:clamp(19px,2vw,24px);max-width:620px;margin-top:22px}
+/* 217 strips */
+.strips{position:relative;height:100svh;min-height:640px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.strips img{width:100%;height:100%;object-fit:cover;border-inline-start:1.5px solid var(--line)}
+.strips img:first-child{border:0}
+.strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,9,.2),rgba(14,18,9,0) 40%,rgba(14,18,9,.88))}
+.strips .in{position:absolute;z-index:3;inset-inline:0;bottom:11vh;text-align:center}
+.strips .num{font-family:B;font-size:clamp(140px,25vw,340px);line-height:.82;direction:ltr;letter-spacing:-.02em}
+.strips h2{font-size:clamp(26px,3.4vw,48px);color:var(--wheat);margin:20px 0 34px}
+/* pillars */
+.pil{background:linear-gradient(180deg,rgba(14,18,9,.55),rgba(14,18,9,.85));padding-bottom:28px;display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border-top:1.5px solid var(--line)}
+.pil>div{padding:28px 18px 0;border-inline-start:1px solid rgba(245,239,223,.18)}
+.pil>div:first-child{border:0}
+.pil .ic{width:52px;height:52px;color:var(--wheat);margin:16px 0 18px}
+.pil h3{font-size:25px;margin-bottom:10px}
+.pil p{font-size:16px;opacity:.85}
 /* singel */
-.singel{padding:12vh 0}
-.singel .g{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:center}
-.singel .num{font-family:B;font-size:clamp(130px,16vw,220px);line-height:.8;color:var(--red);direction:ltr;text-align:right}
-.singel h2{font-size:clamp(36px,4vw,56px);margin:18px 0 14px}
-.mapbox{position:relative;aspect-ratio:1080/1350;max-height:84vh;overflow:hidden;background:rgba(250,245,236,.6);border:2px solid var(--ink)}
-.mapsvg{position:absolute;inset:0;width:100%;height:100%}
-.att{font-size:11px;opacity:.5;margin-top:8px;direction:ltr;text-align:left}
+.singel{position:relative;overflow:hidden;min-height:100svh}
+.singel>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.95}
+.singel .wrap{padding-top:18vh}
+.singel .num{font-family:B;font-size:clamp(150px,22vw,300px);line-height:.8;color:var(--wheat);direction:ltr;text-align:right}
+.singel h2{font-size:clamp(38px,4.6vw,66px);margin:22px 0 10px}
+.att{position:absolute;z-index:3;bottom:18px;left:32px;font-size:11px;opacity:.6;direction:ltr}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;position:relative}
+.split img{width:100%;height:100%;object-fit:cover}
+.split .cap{position:absolute;z-index:3;inset-inline:0;bottom:0;padding:0 32px 11vh;background:linear-gradient(180deg,transparent,rgba(14,18,9,.9) 60%);padding-top:30vh}
+.split .cap .wrap{padding:0}
 /* values */
-.vals{padding:12vh 0}
-.vals h2{font-size:clamp(44px,5.4vw,74px);text-align:center;margin-bottom:54px}
-.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.vg .fr img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.vg .fr::before,.vg .fr::after,.vg .fr>i::before,.vg .fr>i::after{width:16px;height:16px;border-width:2px}
-.vg figcaption{font-family:B;font-size:24px;margin-top:14px}
-.vg figcaption .meta{display:block;color:var(--red);font-size:12px;margin-bottom:4px}
+.vals{padding:16vh 0 12vh}
+.vals h2{margin-bottom:52px}
+.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vg figure{position:relative;overflow:hidden;aspect-ratio:3/4.2}
+.vg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.vg figure:hover img{transform:scale(1.05)}
+.vg figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(14,18,9,.9))}
+.vg figcaption{position:absolute;z-index:2;bottom:22px;inset-inline:20px;font-family:B;font-size:clamp(24px,2.4vw,34px);line-height:1}
+.vg figcaption .meta{display:block;font-size:12px;margin-bottom:10px}
 /* names */
-.names{padding:12vh 0;text-align:center}
-.names h2{font-size:clamp(56px,8vw,110px)}
-.names .list{max-width:920px;margin:46px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;font-family:B;font-size:20px}
+.names{position:relative;padding:18vh 0;text-align:center;overflow:hidden}
+.names>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.names .list{max-width:960px;margin:46px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;font-family:B;font-size:20px}
 /* cta */
-.cta{position:relative;color:var(--cream);text-align:center;padding:22vh 0 9vh;overflow:hidden}
-.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.7) saturate(1.3) hue-rotate(-10deg)}
-.cta::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,12,8,.55),rgba(20,12,8,.4) 50%,rgba(20,12,8,.85))}
-.cta .wrap{z-index:4}
-.cta h2{font-size:clamp(44px,6.4vw,86px);margin-bottom:36px}
-.partners{margin-top:14vh;display:flex;justify-content:center;align-items:center;gap:52px;flex-wrap:wrap}
-.partners img{height:56px;width:auto;opacity:.9}.partners img.tz{height:74px}
-footer{text-align:center;font-size:13px;padding:22px;opacity:.7;position:relative;z-index:1}
-.kick{font-family:B;font-size:clamp(18px,1.8vw,22px);color:var(--orange);margin-bottom:18px;letter-spacing:.04em}
-.teens{padding:0 28px 6vh}
-.tg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:5fr 3fr;grid-template-rows:1fr 1fr;gap:14px;height:min(78vh,720px)}
-.tg figure{overflow:hidden}.tg img{width:100%;height:100%;object-fit:cover}
-.tg .a{grid-row:span 2}.tg .a img{object-position:45% 60%}.tg .b img{object-position:50% 25%}
-.cta .sub{font-size:22px;margin:-18px 0 34px}
-@media (max-width:860px){.tg{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}.tg .a{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.tg .b,.tg .c{aspect-ratio:3/4}}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.partners{margin-top:12vh;display:flex;justify-content:center;align-items:center;gap:52px;flex-wrap:wrap}
+.partners img{height:56px;width:auto;opacity:.92}.partners img.tz{height:74px}
+footer{text-align:center;font-size:13px;padding:22px;opacity:.6;border-top:1px solid rgba(245,239,223,.15)}
+.c{text-align:center}.c .lead{margin-inline:auto}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.sky::before,.sky::after,.hero>img{animation:none}.rv{opacity:1;transform:none;transition:none}#marks path{transition:none}}
+.hero .bg{animation:kb 20s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .bg{animation:none}}
 @media (max-width:860px){
- #route .st text{display:none}#route .st circle{r:6}#route .live{stroke-width:3}
  body{font-size:17px}
- .story .g,.singel .g{grid-template-columns:1fr}
- .legend{grid-template-columns:1fr 1fr}.legend>div{border-inline-start:0;border-bottom:1px solid var(--line)}.legend>div:last-child{grid-column:span 2}
+ .bar .meta{display:none}
+ .pil{grid-template-columns:1fr}.pil>div{border:0;border-bottom:1px solid rgba(245,239,223,.18);padding:22px 0;display:grid;grid-template-columns:60px 1fr;column-gap:16px}
+ .pil .meta{grid-column:span 2}.pil .ic{grid-row:span 2;margin:4px 0 0}
  .vg{grid-template-columns:1fr 1fr}
- #marks{gap:10px 12px}#marks svg{width:34px;height:30px}
+ .split{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.split img{aspect-ratio:4/5;height:auto}.split .cap{position:static;padding:36px 32px 64px;background:var(--deep)}
  .partners{gap:28px}.partners img{height:40px}.partners img.tz{height:54px}
- .hero .top .meta{display:none}
 }
 </style></head><body>
-<div class="sky" id="sky"></div><div class="grain"></div><div class="fields" id="fields"></div>
-<main id="main">
+<div class="grain"></div>
+<main>
 
-<section class="hero fr"><i></i>
- <img src="img/dusk-loop.jpg" alt="לוחמי דובדבן בשקיעה" fetchpriority="high">
- <div class="top"><a class="btn" href="{{J}}" target="_blank" rel="noopener">לתרומה</a><span class="meta">31°29′N 34°32′E · KFAR AZA</span></div>
- <div class="in" data-wp>
-  <img class="logo" src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה">
-  <h1>לאורם.</h1>
-  <p>מכינת 217 בכפר עזה, לזכר כל נופלי דובדבן מיום הקמת היחידה ועד היום.</p>
-  <a class="btn" href="{{J}}" target="_blank" rel="noopener">להצטרף למשימה</a>
+<section class="band hero">
+ <img class="bg" src="img/f-dusk-loop.jpg" alt="לוחמי דובדבן בשקיעה" style="object-position:44% 50%" fetchpriority="high">
+ <div class="bar"><span>מכינת 217 · כפר עזה</span><span class="meta">31°29′N 34°32′E</span><a class="btn" href="{{J}}" target="_blank" rel="noopener">לתרומה</a></div>
+ <div class="wrap">
+  <img src="img/logo-kfar-cream.svg" alt="מכינת 217 כפר עזה" style="width:110px;margin-bottom:34px">
+  <h1 class="huge">לאורם.</h1>
+  <p class="lead">מכינת 217 בכפר עזה, לזכר כל נופלי דובדבן מיום הקמת היחידה ועד היום.</p>
+  <a class="btn" href="{{J}}" target="_blank" rel="noopener" style="margin-top:34px">להצטרף למשימה</a>
  </div>
 </section>
 
-<section class="story"><div class="wrap g">
- <div class="fr rv"><i></i><img class="par" src="img/kfar-flags.jpg" alt="כפר עזה" loading="lazy"><span class="meta tag">07.10.2023 · KFAR AZA</span></div>
- <div class="rv" data-wp>
-  <h2>בלי פקודה<br>ובלי חובה.</h2>
-  <p>בבוקר ה-7 באוקטובר לוחמי דובדבן היו בין הראשונים שנכנסו לכפר עזה ונלחמו. משם נולדה מכינת 217, בהובלת לוחמי היחידה, המשפחות השכולות ועמותת דובדבן.</p>
-  <div class="q">מהר מאוד הבנו שאם נעסוק רק באובדן, נאפשר לאסון להגדיר את העתיד. אז בחרנו לבנות.</div>
+<section class="band">
+ <img class="bg par" src="img/f-kfar-flags.jpg" alt="כפר עזה" loading="lazy" style="object-position:50% 40%">
+ <div class="wrap rv">
+  <div class="kick" style="direction:ltr;text-align:right">07.10.2023</div>
+  <h2 class="big">בלי פקודה<br>ובלי חובה.</h2>
+  <p class="lead">בבוקר ה-7 באוקטובר לוחמי דובדבן היו בין הראשונים שנכנסו לכפר עזה ונלחמו. משם נולדה מכינת 217, בהובלת לוחמי היחידה, המשפחות השכולות ועמותת דובדבן.</p>
  </div>
-</div></section>
+</section>
 
-<section class="tally"><div class="wrap" data-wp>
- <div class="kick rv">בוגרי ובוגרות דובדבן, זו המשימה הבאה</div>
- <div class="num rv">217</div>
- <h2 class="rv">חניכים וחניכות. זה היעד שלנו.</h2>
- <a class="btn rv" href="{{J}}" target="_blank" rel="noopener">אני רוצה לתרום</a>
-</div></section>
+<section class="band dim mid">
+ <img class="bg par" src="img/u-I40q_133.jpg" alt="" loading="lazy">
+ <div class="wrap rv"><div style="width:96px;height:4px;background:var(--wheat);margin-bottom:34px"></div><h2 class="mid-h" style="max-width:980px">מהר מאוד הבנו שאם נעסוק רק באובדן, נאפשר לאסון להגדיר את העתיד.</h2></div>
+</section>
 
-<section class="teens"><div class="tg">
- <figure class="fr rv a"><i></i><img class="par" src="img/group-clean.jpg" alt="חניכי מחזור א׳ בכפר עזה" loading="lazy"><span class="meta tag">מחזור א׳ · כפר עזה</span></figure>
- <figure class="fr rv b"><i></i><img class="par" src="img/teens-three-feed.jpg" alt="חניכי המכינה" loading="lazy"></figure>
- <figure class="fr rv c"><i></i><img class="par" src="img/teens-walk-feed.jpg" alt="חניכי המכינה בקיבוץ" loading="lazy"></figure>
-</div></section>
+<section class="band top-dark">
+ <img class="bg par" src="img/u-I40q_144.jpg" alt="" loading="lazy" style="object-position:50% 60%">
+ <div class="wrap rv"><h2 class="big">אז בחרנו<br>לבנות.</h2><div class="mid-h" style="font-family:B;font-size:clamp(26px,3vw,44px);color:var(--wheat);margin-top:24px">מכינת 217, בלב כפר עזה.</div></div>
+</section>
 
-<section class="year"><div class="wrap" data-wp>
- <h2 class="rv">שנה אחת במכינה</h2>
- <div class="legend rv">{{PIL}}</div>
-</div></section>
+<section class="strips">
+ <img src="img/u-6EPw_043.jpg" alt="" loading="lazy" style="object-position:50% 30%">
+ <img src="img/f-teens-walk.jpg" alt="חניכי המכינה" loading="lazy" style="object-position:38% 40%">
+ <img src="img/u-6EPw_020.jpg" alt="" loading="lazy" style="object-position:45% 30%">
+ <div class="in rv">
+  <div class="kick">בוגרי ובוגרות דובדבן, זו המשימה הבאה</div>
+  <div class="num">217</div>
+  <h2>חניכים וחניכות. זה היעד שלנו.</h2>
+  <a class="btn" href="{{J}}" target="_blank" rel="noopener">אני רוצה לתרום</a>
+ </div>
+</section>
 
-<section class="singel"><div class="wrap g">
- <div class="rv" data-wp>
+<section class="band">
+ <img class="bg par" src="img/f-teens-walk.jpg" alt="חניכי המכינה בקיבוץ" loading="lazy" style="object-position:50% 30%">
+ <div class="wrap">
+  <div class="kick rv">ספטמבר 2026 · מחזור א׳</div>
+  <h2 class="big rv">שנה אחת<br>במכינה</h2>
+  <div class="pil">{{PIL}}</div>
+ </div>
+</section>
+
+<section class="split">
+ <img src="img/f-group-clean.jpg" alt="חניכי מחזור א׳ בכפר עזה" loading="lazy" style="object-position:42% 50%">
+ <img src="img/f-teens-three.jpg" alt="חניכי המכינה" loading="lazy" style="object-position:50% 0%">
+ <div class="cap"><div class="wrap rv"><div class="kick">ספטמבר 2026</div><h2 class="big">מחזור א׳ כבר בפנים.</h2></div></div>
+</section>
+
+<section class="singel">
+ <img class="bg" src="img/u-I40q_057.jpg" alt="" loading="lazy">
+ {{MAP}}
+ <div class="wrap rv">
   <div class="num">32</div>
   <h2>תחנות לאורך הסינגל</h2>
-  <p>כל תחנה מספרת את סיפורו של אחד מנופלי דובדבן. החניכים שומרים על המסלול.</p>
+  <p class="lead" style="margin-top:6px">כל תחנה מספרת את סיפורו של אחד מנופלי דובדבן. החניכים שומרים על המסלול.</p>
  </div>
- <div class="rv"><div class="mapbox">{{MAP}}</div><div class="att">© OpenStreetMap contributors</div></div>
-</div></section>
+ <div class="att">© OpenStreetMap contributors</div>
+</section>
 
-<section class="vals"><div class="wrap" data-wp>
- <h2 class="rv">לאור ערכי דובדבן</h2>
+<section class="split">
+ <img src="img/f-mitzpe-flag.jpg" alt="מצפה לוחמים" loading="lazy" style="object-position:50% 40%">
+ <img src="img/f-singal-ride.jpg" alt="סינגל האופניים" loading="lazy">
+ <div class="cap"><div class="wrap rv"><h2 class="mid-h">החניכים שומרים על המסלול<br>ועל מצפה לוחמים,</h2><p class="lead">אתרים שאלפי אנשים מבקרים בהם כל שנה.</p></div></div>
+</section>
+
+<section class="vals"><div class="wrap">
+ <div class="kick rv">מה שהחניכים לוקחים מהיחידה</div>
+ <h2 class="big rv">לאור ערכי דובדבן</h2>
  <div class="vg">{{VAL}}</div>
 </div></section>
 
-<section class="names"><div class="wrap" data-wp>
- <h2 class="rv">לזכרם.</h2>
- <div class="list rv">{{NAMES}}</div>
-</div></section>
+<section class="names">
+ <img class="bg" src="img/u-I40q_109.jpg" alt="" loading="lazy">
+ <div class="wrap">
+  <h2 class="huge rv">לזכרם.</h2>
+  <div class="list rv">{{NAMES}}</div>
+ </div>
+</section>
 
-<section class="cta">
- <img src="img/u-dusk.jpg" alt="" loading="lazy">
- <div class="wrap rv" data-wp>
-  <h2>כל תרומה מקרבת<br>אותנו ליעד.</h2>
-  <a class="btn" href="{{J}}" target="_blank" rel="noopener">לתרומה למכינה</a>
+<section class="band c">
+ <img class="bg par" src="img/u-I40q_007.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+ <div class="wrap rv">
+  <h2 class="big">כל תרומה מקרבת<br>אותנו ליעד.</h2>
+  <p class="lead" style="font-family:B;color:var(--wheat)">בואו להיות שותפים.</p>
+  <a class="btn" href="{{J}}" target="_blank" rel="noopener" style="margin-top:30px">לתרומה למכינה</a>
   <div class="partners">
    <img class="tz" src="img/up-tzalir-cream.png" alt="קרן צליר">
    <img src="img/up-tsav-cream.png" alt="צו הלב">
@@ -208,16 +201,12 @@ footer{text-align:center;font-size:13px;padding:22px;opacity:.7;position:relativ
 </main>
 <footer>מכינה קדם צבאית · קיבוץ כפר עזה · © 2026 מכינת 217</footer>
 <script>
-// sunrise-to-sunset sky that follows the scroll
-const SK=[[0,'#FDFAF5','#F9F4EB','#F4ECDF','#F7F0E4','#F1E7D7'],[.45,'#FBF7F0','#F7F0E5','#F1E7D7','#F5EDE0','#EEE2D0'],[1,'#F9F4EB','#F4ECDF','#EEE3D1','#F2E9DA','#EADDC8']];
-const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'rgb('+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t)).join(',')+')';
-const sky=document.getElementById('sky');
-function tint(){const f=Math.min(1,scrollY/Math.max(1,document.body.scrollHeight-innerHeight));let i=f<SK[1][0]?0:1;const a=SK[i],b=SK[i+1],t=(f-a[0])/(b[0]-a[0]);
- ['--g1','--g2','--g3','--glow','--glow2'].forEach((k,j)=>sky.style.setProperty(k,mix(a[j+1],b[j+1],t)));
- document.querySelectorAll('.par').forEach(el=>{const r=el.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${c*-28}px) scale(1.06)`})}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>requestAnimationFrame(tint),{passive:true})}
-tint();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const P=[...document.querySelectorAll('.par')];
+ const f=()=>P.forEach(el=>{const r=el.parentElement.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${c*-40}px)`});
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f();
+}
 </script>
 </body></html>
