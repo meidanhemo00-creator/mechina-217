@@ -309,7 +309,7 @@ vs.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribut
 const go=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
 vs.forEach(go);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target)}),{threshold:.05});vs.forEach(v=>io.observe(v));
-const kick=()=>vs.forEach(go);['touchstart','pointerdown','scroll','keydown'].forEach(t=>addEventListener(t,kick,{passive:true,once:true}));
+const kick=()=>vs.forEach(go);['touchstart','touchend','click','pointerup','scroll','keydown'].forEach(t=>addEventListener(t,kick,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 })();
 </script>
