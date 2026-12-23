@@ -28,9 +28,34 @@ PIL=''.join(f'<article class="card"><div class="cimg"><img src="img/{CI[i]}.jpg"
 vals=[('u-I40q_081','דבקות במשימה','50% 50%'),('u-6EPw_064','יצירתיות','50% 35%'),('u-I40q_141','שאיפה למצוינות','50% 40%'),('u-I40q_142','ענווה','50% 45%')]
 VAL=''.join(f'<img class="vimg{" on" if n==0 else ""}" data-v="{n}" src="img/{f}.jpg" alt="" loading="lazy" style="object-position:{pos}">' for n,(f,v,pos) in enumerate(vals))
 VALW=''.join(f'<li class="vw{" on" if n==0 else ""}" data-v="{n}"><span class="meta">0{n+1}</span>{v}</li>' for n,(f,v,pos) in enumerate(vals))
+
+def seg_clock(text):
+    W,H,T,G=56,100,11,1.5
+    def hz(x1,x2,y):
+        h=T/2;return [(x1,y),(x1+h,y-h),(x2-h,y-h),(x2,y),(x2-h,y+h),(x1+h,y+h)]
+    def vt(x,y1,y2):
+        h=T/2;return [(x,y1),(x+h,y1+h),(x+h,y2-h),(x,y2),(x-h,y2-h),(x-h,y1+h)]
+    S={'a':hz(T/2+G,W-T/2-G,T/2),'g':hz(T/2+G,W-T/2-G,H/2),'d':hz(T/2+G,W-T/2-G,H-T/2),
+       'f':vt(T/2,T/2+G,H/2-G),'b':vt(W-T/2,T/2+G,H/2-G),'e':vt(T/2,H/2+G,H-T/2-G),'c':vt(W-T/2,H/2+G,H-T/2-G)}
+    D={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg'}
+    out=[];x=0
+    for ch in text:
+        if ch.isdigit():
+            for k,p in S.items():
+                on=k in D[ch]
+                out.append(f'<polygon class="{"on" if on else "off"}" points="{" ".join(f"{px+x:.1f},{py:.1f}" for px,py in p)}"/>')
+            x+=W+14
+        elif ch=='.':
+            out.append(f'<rect class="on" x="{x-4:.1f}" y="{H-T:.1f}" width="{T}" height="{T}"/>');x+=T+10
+        elif ch==':':
+            out.append(f'<g class="colon"><rect class="on" x="{x:.1f}" y="{H*0.28:.1f}" width="{T}" height="{T}"/><rect class="on" x="{x:.1f}" y="{H*0.66:.1f}" width="{T}" height="{T}"/></g>');x+=T+18
+        elif ch==' ':
+            x+=46
+    return f'<svg class="clock" viewBox="-8 -2 {x+2:.0f} {H+4}" role="img" aria-label="{text}"><g transform="skewX(-6) translate(6 0)">{"".join(out)}</g></svg>'
+CLOCK='<div class="clockwrap">'+seg_clock('07.10')+seg_clock('06:29')+'</div>'
 import sys
 SRC=sys.argv[1] if len(sys.argv)>1 else 'src.html'
 S=open(SRC,encoding='utf-8').read()
-for k,v in {'{{J}}':J,'{{MAP}}':MAP,'{{NAMES}}':names,'{{PIL}}':PIL,'{{VAL}}':VAL,'{{VALW}}':VALW}.items(): S=S.replace(k,v)
+for k,v in {'{{J}}':J,'{{MAP}}':MAP,'{{NAMES}}':names,'{{PIL}}':PIL,'{{VAL}}':VAL,'{{VALW}}':VALW,'{{CLOCK}}':CLOCK}.items(): S=S.replace(k,v)
 open('index.html','w',encoding='utf-8').write(S)
 print('built',len(S))
